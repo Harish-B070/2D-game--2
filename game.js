@@ -5,41 +5,105 @@
   const ctx = canvas.getContext('2d');
   const WIDTH = 960;
   const HEIGHT = 540;
-  const WORLD_WIDTH = 2180;
+  let WORLD_WIDTH = 2180;
   const GRAVITY = 1450;
   const pigments = ['jade', 'rose'];
   const palette = {
     jade: { bright: '#a2edac', mid: '#55bd91', dark: '#205d4b', glow: 'rgba(122, 237, 165, .62)' },
     rose: { bright: '#ffb2d0', mid: '#dc76aa', dark: '#74395f', glow: 'rgba(255, 139, 192, .62)' }
   };
-  const platforms = [
-    { x: 0, y: 475, w: 360, kind: 'neutral' },
-    { x: 315, y: 393, w: 155, kind: 'jade' },
-    { x: 514, y: 333, w: 154, kind: 'rose' },
-    { x: 714, y: 405, w: 178, kind: 'jade' },
-    { x: 934, y: 347, w: 170, kind: 'rose' },
-    { x: 1123, y: 475, w: 298, kind: 'neutral' },
-    { x: 1407, y: 405, w: 171, kind: 'jade' },
-    { x: 1590, y: 346, w: 174, kind: 'rose' },
-    { x: 1805, y: 475, w: 375, kind: 'neutral' }
-  ];
-  const vines = [
-    { x: 255, y: 160, length: 193, kind: 'jade', phase: .3 },
-    { x: 481, y: 134, length: 175, kind: 'rose', phase: 1.5 },
-    { x: 680, y: 150, length: 198, kind: 'jade', phase: 2.4 },
-    { x: 896, y: 126, length: 194, kind: 'rose', phase: .9 },
-    { x: 1360, y: 152, length: 200, kind: 'jade', phase: 2.1 },
-    { x: 1560, y: 129, length: 180, kind: 'rose', phase: .5 }
-  ];
-  const pollen = [
-    { x: 385, y: 347, kind: 'jade', collected: false },
-    { x: 590, y: 287, kind: 'rose', collected: false },
-    { x: 1008, y: 301, kind: 'rose', collected: false },
-    { x: 1472, y: 362, kind: 'jade', collected: false },
-    { x: 1674, y: 303, kind: 'rose', collected: false }
-  ];
-  const relay = { x: 1268, y: 453, period: 4.2, offset: 1.1 };
-  const gate = { x: 1884, y: 344, w: 29, h: 131 };
+  const levelOne = {
+    id: 1,
+    worldWidth: 2180,
+    name: 'Chromatic Awakening',
+    kicker: 'LEVEL ONE',
+    tagline: 'A NEW WORLD IN COLOR',
+    deck: 'The jungle is listening. Find your footing, wake the old relay, and follow the light home.',
+    location: 'CANOPY / LOWER GLADE',
+    stamp: 'FIRST LIGHT',
+    platforms: [
+      { x: 0, y: 475, w: 360, kind: 'neutral' },
+      { x: 315, y: 393, w: 155, kind: 'jade' },
+      { x: 514, y: 333, w: 154, kind: 'rose' },
+      { x: 714, y: 405, w: 178, kind: 'jade' },
+      { x: 934, y: 347, w: 170, kind: 'rose' },
+      { x: 1123, y: 475, w: 298, kind: 'neutral' },
+      { x: 1407, y: 405, w: 171, kind: 'jade' },
+      { x: 1590, y: 346, w: 174, kind: 'rose' },
+      { x: 1805, y: 475, w: 375, kind: 'neutral' }
+    ],
+    vines: [
+      { x: 255, y: 160, length: 193, kind: 'jade', phase: .3 },
+      { x: 481, y: 134, length: 175, kind: 'rose', phase: 1.5 },
+      { x: 680, y: 150, length: 198, kind: 'jade', phase: 2.4 },
+      { x: 896, y: 126, length: 194, kind: 'rose', phase: .9 },
+      { x: 1360, y: 152, length: 200, kind: 'jade', phase: 2.1 },
+      { x: 1560, y: 129, length: 180, kind: 'rose', phase: .5 }
+    ],
+    pollen: [
+      { x: 385, y: 347, kind: 'jade', collected: false },
+      { x: 590, y: 287, kind: 'rose', collected: false },
+      { x: 1008, y: 301, kind: 'rose', collected: false },
+      { x: 1472, y: 362, kind: 'jade', collected: false },
+      { x: 1674, y: 303, kind: 'rose', collected: false }
+    ],
+    relays: [{ x: 1268, y: 453, period: 4.2, offset: 1.1, kind: 'jade', awake: false, flash: 0 }],
+    gate: { x: 1884, y: 344, w: 29, h: 131 },
+    completionX: 2002
+  };
+  const levelTwo = {
+    id: 2,
+    worldWidth: 2660,
+    name: 'Split Rhythm',
+    kicker: 'LEVEL TWO',
+    tagline: 'TWO HEARTBEATS, ONE WAY THROUGH',
+    deck: 'Two relays keep time apart. Listen to each lane, then tune both before the arch will open.',
+    location: 'CANOPY / TWIN GROVE',
+    stamp: 'SPLIT RHYTHM',
+    platforms: [
+      { x: 0, y: 475, w: 360, kind: 'neutral' },
+      { x: 315, y: 393, w: 155, kind: 'jade' },
+      { x: 514, y: 333, w: 154, kind: 'rose' },
+      { x: 714, y: 405, w: 178, kind: 'jade' },
+      { x: 934, y: 347, w: 170, kind: 'rose' },
+      { x: 1123, y: 475, w: 298, kind: 'neutral' },
+      { x: 1407, y: 405, w: 171, kind: 'jade' },
+      { x: 1590, y: 346, w: 174, kind: 'rose' },
+      { x: 1805, y: 475, w: 375, kind: 'neutral' },
+      { x: 2150, y: 403, w: 175, kind: 'jade' },
+      { x: 2340, y: 475, w: 320, kind: 'neutral' }
+    ],
+    vines: [
+      { x: 255, y: 160, length: 193, kind: 'jade', phase: .3 },
+      { x: 481, y: 134, length: 175, kind: 'rose', phase: 1.5 },
+      { x: 680, y: 150, length: 198, kind: 'jade', phase: 2.4 },
+      { x: 896, y: 126, length: 194, kind: 'rose', phase: .9 },
+      { x: 1360, y: 152, length: 200, kind: 'jade', phase: 2.1 },
+      { x: 1560, y: 129, length: 180, kind: 'rose', phase: .5 },
+      { x: 2115, y: 144, length: 190, kind: 'jade', phase: 2.8 }
+    ],
+    pollen: [
+      { x: 385, y: 347, kind: 'jade', collected: false },
+      { x: 590, y: 287, kind: 'rose', collected: false },
+      { x: 1008, y: 301, kind: 'rose', collected: false },
+      { x: 1472, y: 362, kind: 'jade', collected: false },
+      { x: 1674, y: 303, kind: 'rose', collected: false },
+      { x: 2220, y: 355, kind: 'jade', collected: false }
+    ],
+    relays: [
+      { x: 1268, y: 453, period: 3.6, offset: .35, kind: 'jade', awake: false, flash: 0 },
+      { x: 1677, y: 324, period: 5.1, offset: 2.2, kind: 'rose', awake: false, flash: 0 }
+    ],
+    gate: { x: 2310, y: 344, w: 29, h: 131 },
+    completionX: 2428
+  };
+  const levels = { 1: levelOne, 2: levelTwo };
+  let activeLevel = levelOne;
+  let platforms = activeLevel.platforms;
+  let vines = activeLevel.vines;
+  let pollen = activeLevel.pollen;
+  let relays = activeLevel.relays;
+  let gate = activeLevel.gate;
 
   const ui = {
     score: document.getElementById('score'),
@@ -54,10 +118,40 @@
     relayStatus: document.getElementById('relay-status'),
     relayBeat: document.getElementById('relay-beat'),
     relayObjective: document.getElementById('objective-relay'),
+    secondRelayObjective: document.getElementById('objective-second-relay'),
     exitObjective: document.getElementById('objective-exit'),
     startOverlay: document.getElementById('start-overlay'),
     completionOverlay: document.getElementById('completion-overlay'),
-    finalScore: document.getElementById('final-score')
+    finalScore: document.getElementById('final-score'),
+    levelKicker: document.getElementById('level-kicker'),
+    levelTagline: document.getElementById('level-tagline'),
+    levelTitle: document.getElementById('level-title'),
+    levelDeck: document.getElementById('level-deck'),
+    stampNumber: document.getElementById('stamp-number'),
+    stampBottom: document.getElementById('stamp-bottom'),
+    gameLocation: document.getElementById('game-location'),
+    fieldNumber: document.getElementById('field-number'),
+    journalNumber: document.getElementById('journal-number'),
+    gameLayout: document.getElementById('game-layout'),
+    levelTwoTab: document.getElementById('level-two-tab'),
+    levelTwoLock: document.getElementById('level-two-lock'),
+    levelStamp: document.getElementById('level-stamp'),
+    chapterNumber: document.getElementById('chapter-number'),
+    chapterName: document.getElementById('chapter-name'),
+    rhythmLanes: document.getElementById('rhythm-lanes'),
+    relayKeyOne: document.getElementById('relay-key-one'),
+    relayControlOne: document.getElementById('relay-control-one'),
+    relayControlTwo: document.getElementById('relay-control-two'),
+    nextLevelButton: document.getElementById('next-level-button'),
+    replayButton: document.getElementById('replay-button'),
+    replayButtonLabel: document.getElementById('replay-button-label'),
+    startKicker: document.getElementById('start-kicker'),
+    startTitle: document.getElementById('start-title'),
+    startDescription: document.getElementById('start-description'),
+    startButtonLabel: document.getElementById('start-button-label'),
+    completionKicker: document.getElementById('completion-kicker'),
+    completionTitle: document.getElementById('completion-title'),
+    completionDescription: document.getElementById('completion-description')
   };
 
   const input = { left: false, right: false };
@@ -76,12 +170,16 @@
   let collected = 0;
   let cameraX = 0;
   let elapsed = 0;
-  let relayAwake = false;
-  let relayFlash = 0;
+  let levelTwoUnlocked = localStorage.getItem('pigment-shift-level-2-unlocked') === 'true';
   let messageTimer = 0;
   let lastFrame = 0;
   let previousSecond = -1;
   let audioContext;
+
+  ui.levelTwoTab.disabled = !levelTwoUnlocked;
+  ui.levelTwoTab.setAttribute('aria-disabled', String(!levelTwoUnlocked));
+  ui.levelTwoLock.textContent = levelTwoUnlocked ? 'UNLOCKED' : 'LOCKED';
+  ui.nextLevelButton.hidden = true;
 
   function resizeCanvas() {
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -146,9 +244,81 @@
     if (state !== 'ready') return;
     state = 'running';
     ui.startOverlay.hidden = true;
-    setMessage('The jade platforms are awake. Follow the floating pollen.');
+    setMessage(activeLevel.id === 1
+      ? 'The jade platforms are awake. Follow the floating pollen.'
+      : 'Two relays, two rhythms. Tune each lane on its own beat.');
     lastFrame = performance.now();
     playTone(440, .12, 'sine', .035);
+  }
+
+  function updateLevelPresentation() {
+    const isSplitRhythm = activeLevel.id === 2;
+    ui.levelKicker.textContent = activeLevel.kicker;
+    ui.levelTagline.textContent = activeLevel.tagline;
+    ui.levelTitle.innerHTML = isSplitRhythm ? 'Split <em>Rhythm</em>' : 'Chromatic <em>Awakening</em>';
+    ui.levelDeck.textContent = activeLevel.deck;
+    ui.stampNumber.innerHTML = `${String(activeLevel.id).padStart(2, '0')}<span>/02</span>`;
+    ui.stampBottom.textContent = activeLevel.stamp;
+    ui.levelStamp.setAttribute('aria-label', `Level ${activeLevel.id} of 2`);
+    ui.chapterNumber.textContent = `00${activeLevel.id}`;
+    ui.chapterName.textContent = isSplitRhythm ? 'THE TWIN GROVE' : 'THE LIVING CANOPY';
+    document.title = `${activeLevel.name} — Pigment-Shift Chronograph`;
+    ui.gameLocation.textContent = activeLevel.location;
+    ui.fieldNumber.textContent = String(activeLevel.id).padStart(2, '0');
+    ui.journalNumber.textContent = `NO. 00${activeLevel.id}`;
+    ui.gameLayout.setAttribute('aria-label', `Level ${activeLevel.id} game`);
+    ui.gameLayout.classList.toggle('is-level-two', isSplitRhythm);
+    canvas.setAttribute('aria-label', `${activeLevel.name} platform game. Use arrow keys or A and D to move, space to jump, Q to shift pigment, F${isSplitRhythm ? ' and G' : ''} to tune the relay${isSplitRhythm ? 's' : ''}.`);
+    ui.rhythmLanes.hidden = !isSplitRhythm;
+    ui.relayStatus.hidden = isSplitRhythm;
+    ui.secondRelayObjective.hidden = !isSplitRhythm;
+    ui.relayControlTwo.hidden = !isSplitRhythm;
+    document.querySelector('[data-touch="relay"]').hidden = isSplitRhythm;
+    document.querySelector('[data-touch="relay-second"]').hidden = !isSplitRhythm;
+    ui.relayKeyOne.textContent = 'F';
+    ui.relayControlOne.textContent = isSplitRhythm ? 'Tune jade relay' : 'Tune the relay';
+    ui.relayObjective.querySelector('strong').textContent = isSplitRhythm ? 'Wake the jade relay' : 'Wake the vine relay';
+    ui.relayObjective.querySelector('small').textContent = isSplitRhythm
+      ? 'Follow its own beat. Press F when it glows.'
+      : 'Find its rhythm. Press F when it glows.';
+    ui.exitObjective.querySelector('.objective-check').textContent = isSplitRhythm ? '03' : '02';
+    ui.secondRelayObjective.querySelector('.objective-check').textContent = '02';
+    ui.exitObjective.querySelector('small').textContent = isSplitRhythm
+      ? 'The arch opens when both lanes sing.'
+      : 'It opens when the relay is awake.';
+    ui.startTitle.innerHTML = isSplitRhythm ? 'Two lanes.<br>One <em>harmony.</em>' : 'Every shade<br>holds a <em>path.</em>';
+    ui.startKicker.textContent = isSplitRhythm ? 'A FIELD GUIDE TO RHYTHM' : 'A FIELD GUIDE TO COLOR';
+    ui.startDescription.textContent = isSplitRhythm
+      ? 'Each relay keeps its own rhythm. Reach both, watch their separate lanes, and press F or G when that relay blooms.'
+      : 'Shift the world to match its living platforms. Reach the vine relay, catch its slow pulse, and open the way through.';
+    ui.startButtonLabel.textContent = isSplitRhythm ? 'Enter Split Rhythm' : 'Enter the canopy';
+    ui.completionKicker.textContent = `FIELD NOTE COMPLETE · 00${activeLevel.id}`;
+    ui.completionTitle.innerHTML = isSplitRhythm ? 'Two rhythms<br><em>remember.</em>' : 'The canopy<br><em>remembers.</em>';
+    ui.completionDescription.textContent = isSplitRhythm
+      ? 'Both lanes found their harmony. The twin grove opens into the next chapter.'
+      : 'You tuned the relay and found the way through. The jungle is only just beginning to bloom.';
+    ui.nextLevelButton.hidden = activeLevel.id !== 1;
+    ui.replayButtonLabel.textContent = activeLevel.id === 1 ? 'Replay Level One' : 'Replay Split Rhythm';
+    document.querySelectorAll('[data-level-select]').forEach(button => {
+      const selected = Number(button.dataset.levelSelect) === activeLevel.id;
+      button.classList.toggle('is-active', selected);
+      if (selected) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
+    updateLaneDisplay();
+  }
+
+  function selectLevel(levelId) {
+    if (!levels[levelId] || (levelId === 2 && !levelTwoUnlocked)) return;
+    activeLevel = levels[levelId];
+    WORLD_WIDTH = activeLevel.worldWidth;
+    platforms = activeLevel.platforms;
+    vines = activeLevel.vines;
+    pollen = activeLevel.pollen;
+    relays = activeLevel.relays;
+    gate = activeLevel.gate;
+    updateLevelPresentation();
+    restartGame();
   }
 
   function restartGame() {
@@ -157,8 +327,11 @@
     score = 0;
     collected = 0;
     elapsed = 0;
-    relayAwake = false;
-    relayFlash = 0;
+    ui.clock.textContent = '00:00';
+    relays.forEach(relay => {
+      relay.awake = false;
+      relay.flash = 0;
+    });
     cameraX = 0;
     previousSecond = -1;
     player.x = 82;
@@ -171,51 +344,81 @@
     setPigment('jade');
     updateScore(0);
     ui.relayObjective.classList.remove('is-done');
+    ui.secondRelayObjective.classList.remove('is-done');
     ui.exitObjective.classList.remove('is-done');
     ui.relayStatus.className = 'relay-status';
     ui.relayStatus.querySelector('span:nth-child(2)').textContent = 'RELAY DORMANT';
     ui.relayBeat.textContent = '—';
     ui.completionOverlay.hidden = true;
     ui.startOverlay.hidden = false;
-    setMessage('A quiet glade. Your journey begins here.');
+    setMessage(activeLevel.id === 1 ? 'A quiet glade. Your journey begins here.' : 'Two lanes are waiting to be heard.');
     input.left = false;
     input.right = false;
+    updateLaneDisplay();
     draw();
   }
 
-  function beatPhase() {
+  function beatPhase(relay) {
     return ((elapsed + relay.offset) % relay.period) / relay.period;
   }
 
-  function isBeatWindow() {
-    const phase = beatPhase();
+  function isBeatWindow(relay) {
+    const phase = beatPhase(relay);
     return phase > .39 && phase < .57;
   }
 
-  function interactRelay() {
+  function allRelaysAwake() {
+    return relays.every(relay => relay.awake);
+  }
+
+  function updateLaneDisplay() {
+    if (activeLevel.id !== 2) return;
+    relays.forEach((relay, index) => {
+      const lane = ui.rhythmLanes.querySelector(`[data-lane="${index}"]`);
+      const phase = beatPhase(relay);
+      const ready = isBeatWindow(relay);
+      const nextWindow = phase < .39 ? (.39 - phase) * relay.period : (1 - phase + .39) * relay.period;
+      lane.style.setProperty('--lane-progress', `${Math.min(99, phase * 100)}%`);
+      lane.classList.toggle('is-ready', ready && !relay.awake);
+      lane.classList.toggle('is-awake', relay.awake);
+      lane.querySelector('.lane-status').textContent = relay.awake ? 'IN HARMONY' : ready ? 'IN SYNC' : 'LISTENING';
+      lane.querySelector('.lane-timing strong').textContent = relay.awake ? 'OPEN' : ready ? 'NOW' : `${nextWindow.toFixed(1)}s`;
+    });
+  }
+
+  function interactRelay(index = 0) {
     if (state !== 'running') return;
+    const relay = relays[index];
+    if (!relay) return;
     const playerCenter = player.x + player.w / 2;
-    if (Math.abs(playerCenter - relay.x) > 85 || Math.abs(player.y + player.h - 475) > 55) {
-      setMessage('Come closer to the vine relay to feel its rhythm.');
+    if (Math.abs(playerCenter - relay.x) > 85 || Math.abs(player.y + player.h - relay.y) > 55) {
+      setMessage(`Come closer to the ${relay.kind} relay to feel its rhythm.`);
       return;
     }
-    if (relayAwake) {
-      setMessage('The relay is already singing. The sunlit arch is open.');
+    if (relay.awake) {
+      setMessage(activeLevel.id === 1
+        ? 'The relay is already singing. The sunlit arch is open.'
+        : allRelaysAwake() ? 'Both lanes are singing. The sunlit arch is open.' : 'That lane is already singing. Tune the other relay.');
       return;
     }
-    if (isBeatWindow()) {
-      relayAwake = true;
-      relayFlash = 1;
+    if (isBeatWindow(relay)) {
+      relay.awake = true;
+      relay.flash = 1;
       updateScore(100);
-      ui.relayObjective.classList.add('is-done');
-      ui.relayStatus.className = 'relay-status is-awake';
-      ui.relayStatus.querySelector('span:nth-child(2)').textContent = 'RELAY IN HARMONY';
-      ui.relayBeat.textContent = 'OPEN';
-      setMessage('Perfect rhythm! The sunlit arch is open. +100 pollen', 4);
+      (index === 0 ? ui.relayObjective : ui.secondRelayObjective).classList.add('is-done');
+      if (activeLevel.id === 1) {
+        ui.relayStatus.className = 'relay-status is-awake';
+        ui.relayStatus.querySelector('span:nth-child(2)').textContent = 'RELAY IN HARMONY';
+        ui.relayBeat.textContent = 'OPEN';
+      }
+      updateLaneDisplay();
+      setMessage(allRelaysAwake()
+        ? activeLevel.id === 1 ? 'Perfect rhythm! The sunlit arch is open. +100 pollen' : 'Perfect rhythm! Both lanes sing. The arch is open. +100 pollen'
+        : `Perfect rhythm! ${relay.kind} lane tuned. Find the other relay. +100 pollen`, 4);
       playTone(720, .2, 'sine', .045);
       window.setTimeout(() => playTone(960, .28, 'sine', .035), 115);
     } else {
-      setMessage('Not quite. Watch the relay bloom, then press F.', 2.3);
+      setMessage(`Not quite. Watch the ${relay.kind} relay bloom, then press ${index === 0 ? 'F' : 'G'}.`, 2.3);
       playTone(175, .1, 'triangle', .025);
     }
   }
@@ -237,13 +440,22 @@
     state = 'complete';
     input.left = false;
     input.right = false;
+    if (activeLevel.id === 1) {
+      levelTwoUnlocked = true;
+      localStorage.setItem('pigment-shift-level-2-unlocked', 'true');
+      ui.levelTwoTab.disabled = false;
+      ui.levelTwoTab.setAttribute('aria-disabled', 'false');
+      ui.levelTwoLock.textContent = 'UNLOCKED';
+    }
     score += 200;
     ui.score.textContent = String(score).padStart(3, '0');
     ui.meter.style.width = '100%';
     ui.finalScore.textContent = String(score).padStart(3, '0');
     ui.exitObjective.classList.add('is-done');
     ui.completionOverlay.hidden = false;
-    setMessage('Field note complete. The canopy remembers.');
+    setMessage(activeLevel.id === 1
+      ? 'Field note complete. Split Rhythm is now unlocked.'
+      : 'Field note complete. Both lanes found their harmony.');
     playTone(520, .15, 'sine', .04);
     window.setTimeout(() => playTone(660, .18, 'sine', .04), 130);
     window.setTimeout(() => playTone(790, .28, 'sine', .04), 275);
@@ -252,10 +464,14 @@
   function update(dt) {
     if (state !== 'running') return;
     elapsed += dt;
-    relayFlash = Math.max(0, relayFlash - dt * .7);
+    relays.forEach(relay => { relay.flash = Math.max(0, relay.flash - dt * .7); });
     if (messageTimer > 0) {
       messageTimer -= dt;
-      if (messageTimer <= 0) ui.message.textContent = relayAwake ? 'The sunlit arch is open. Keep moving.' : 'The relay follows a slow, steady rhythm.';
+      if (messageTimer <= 0) {
+        ui.message.textContent = allRelaysAwake()
+          ? 'The sunlit arch is open. Keep moving.'
+          : activeLevel.id === 2 ? 'Each lane keeps its own rhythm.' : 'The relay follows a slow, steady rhythm.';
+      }
     }
 
     const direction = Number(input.right) - Number(input.left);
@@ -274,10 +490,12 @@
     player.x = Math.max(0, Math.min(WORLD_WIDTH - player.w, player.x));
     player.grounded = false;
 
-    if (!relayAwake && oldX + player.w <= gate.x && player.x + player.w > gate.x && player.y + player.h > gate.y + 3) {
+    if (!allRelaysAwake() && oldX + player.w <= gate.x && player.x + player.w > gate.x && player.y + player.h > gate.y + 3) {
       player.x = gate.x - player.w;
       player.vx = 0;
-      if (oldX !== player.x) setMessage('The arch is sealed. Wake the vine relay first.', 2.2);
+      if (oldX !== player.x) setMessage(activeLevel.id === 2
+        ? 'The arch is sealed. Bring both rhythm lanes into harmony first.'
+        : 'The arch is sealed. Wake the vine relay first.', 2.2);
     }
     if (player.vy >= 0) {
       for (const platform of platforms) {
@@ -308,7 +526,7 @@
       }
     }
 
-    if (relayAwake && player.x + player.w > 2002) completeLevel();
+    if (allRelaysAwake() && player.x + player.w > activeLevel.completionX) completeLevel();
     const cameraTarget = Math.max(0, Math.min(WORLD_WIDTH - WIDTH, player.x - WIDTH * .38));
     cameraX += (cameraTarget - cameraX) * Math.min(1, dt * 4);
 
@@ -318,18 +536,23 @@
       ui.clock.textContent = `${String(Math.floor(totalSeconds / 60)).padStart(2, '0')}:${String(totalSeconds % 60).padStart(2, '0')}`;
     }
 
-    const distance = Math.abs(player.x + player.w / 2 - relay.x);
-    if (distance < 135 && !relayAwake) {
-      const ready = isBeatWindow();
-      ui.relayStatus.className = `relay-status ${ready ? 'is-ready' : 'is-near'}`;
-      ui.relayStatus.querySelector('span:nth-child(2)').textContent = ready ? 'RELAY IS BLOOMING' : 'LISTEN FOR THE BEAT';
-      const phase = beatPhase();
-      const secondsLeft = phase < .39 ? (.39 - phase) * relay.period : (relay.period - phase + .39) * relay.period;
-      ui.relayBeat.textContent = ready ? 'NOW' : `${secondsLeft.toFixed(1)}s`;
-    } else if (!relayAwake) {
-      ui.relayStatus.className = 'relay-status';
-      ui.relayStatus.querySelector('span:nth-child(2)').textContent = 'RELAY DORMANT';
-      ui.relayBeat.textContent = '—';
+    const relay = relays[0];
+    if (activeLevel.id === 1) {
+      const distance = Math.abs(player.x + player.w / 2 - relay.x);
+      if (distance < 135 && !relay.awake) {
+        const ready = isBeatWindow(relay);
+        ui.relayStatus.className = `relay-status ${ready ? 'is-ready' : 'is-near'}`;
+        ui.relayStatus.querySelector('span:nth-child(2)').textContent = ready ? 'RELAY IS BLOOMING' : 'LISTEN FOR THE BEAT';
+        const phase = beatPhase(relay);
+        const secondsLeft = phase < .39 ? (.39 - phase) * relay.period : (1 - phase + .39) * relay.period;
+        ui.relayBeat.textContent = ready ? 'NOW' : `${secondsLeft.toFixed(1)}s`;
+      } else if (!relay.awake) {
+        ui.relayStatus.className = 'relay-status';
+        ui.relayStatus.querySelector('span:nth-child(2)').textContent = 'RELAY DORMANT';
+        ui.relayBeat.textContent = '—';
+      }
+    } else {
+      updateLaneDisplay();
     }
 
     if (player.y > HEIGHT + 140) {
@@ -527,48 +750,56 @@
     }
   }
 
-  function drawRelay(time) {
-    const phase = beatPhase();
-    const bloom = relayAwake ? 1 : isBeatWindow() ? 1 : .18 + Math.max(0, Math.sin(phase * Math.PI * 2)) * .2;
+  function drawRelay(time, relay, index) {
+    const phase = beatPhase(relay);
+    const bloom = relay.awake ? 1 : isBeatWindow(relay) ? 1 : .18 + Math.max(0, Math.sin(phase * Math.PI * 2)) * .2;
     const pulse = 14 + (Math.sin(time * 1.7) + 1) * 3;
     const baseY = relay.y;
+    const color = palette[relay.kind];
 
     ctx.save();
     ctx.lineCap = 'round';
-    ctx.strokeStyle = relayAwake ? 'rgba(168, 234, 162, .85)' : 'rgba(133, 188, 127, .54)';
+    ctx.strokeStyle = relay.awake ? color.bright : color.mid;
     ctx.lineWidth = 2;
-    ctx.shadowColor = '#b7ea9f';
-    ctx.shadowBlur = relayAwake ? 15 : 5 + bloom * 9;
+    ctx.shadowColor = color.bright;
+    ctx.shadowBlur = relay.awake ? 15 : 5 + bloom * 9;
     ctx.beginPath();
     ctx.moveTo(relay.x, baseY + 25);
     ctx.bezierCurveTo(relay.x - 12, baseY + 11, relay.x + 11, baseY - 5, relay.x, baseY - 23);
     ctx.stroke();
     ctx.shadowBlur = 0;
 
-    ctx.fillStyle = '#527c55';
+    ctx.fillStyle = color.dark;
     ctx.beginPath();
     ctx.ellipse(relay.x - 11, baseY + 7, 10, 4, -.52, 0, Math.PI * 2);
     ctx.ellipse(relay.x + 11, baseY + 14, 9, 3.5, .47, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.globalAlpha = .25 + bloom * .36 + relayFlash * .36;
-    ctx.strokeStyle = '#d7e99e';
+    ctx.globalAlpha = .25 + bloom * .36 + relay.flash * .36;
+    ctx.strokeStyle = color.bright;
     ctx.lineWidth = 1.3;
     ctx.beginPath();
     ctx.arc(relay.x, baseY - 14, pulse, -Math.PI * .83, Math.PI * .83);
     ctx.stroke();
     ctx.globalAlpha = 1;
-    ctx.fillStyle = relayAwake ? '#e5f4b4' : bloom > .75 ? '#fff1aa' : '#c1e39b';
-    ctx.shadowColor = '#e6e89f';
-    ctx.shadowBlur = 9 + bloom * 14 + relayFlash * 15;
+    ctx.fillStyle = relay.awake ? color.bright : bloom > .75 ? '#fff1aa' : color.mid;
+    ctx.shadowColor = color.bright;
+    ctx.shadowBlur = 9 + bloom * 14 + relay.flash * 15;
     ctx.beginPath();
-    ctx.arc(relay.x, baseY - 22, 5 + relayFlash * 3, 0, Math.PI * 2);
+    ctx.arc(relay.x, baseY - 22, 5 + relay.flash * 3, 0, Math.PI * 2);
     ctx.fill();
+    if (activeLevel.id === 2) {
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = color.bright;
+      ctx.font = '7px "DM Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(index === 0 ? 'A' : 'B', relay.x, baseY - 38);
+    }
     ctx.restore();
   }
 
   function drawGate(time) {
-    const open = relayAwake;
+    const open = allRelaysAwake();
     const x = gate.x;
     const y = gate.y;
     ctx.save();
@@ -609,7 +840,7 @@
     ctx.fillText(open ? 'OPEN' : 'SEALED', x + gate.w / 2, y - 15);
     ctx.restore();
 
-    if (player.x > 1710 && !relayAwake) {
+    if (player.x > 1710 && !open) {
       ctx.save();
       ctx.globalAlpha = .62 + Math.sin(time * 3) * .17;
       ctx.fillStyle = '#f2d394';
@@ -704,7 +935,7 @@
     drawVines(time);
     drawPlatforms(time);
     drawPollen(time);
-    drawRelay(time);
+    relays.forEach((relay, index) => drawRelay(time, relay, index));
     drawGate(time);
     drawPlayer(time);
     ctx.restore();
@@ -713,7 +944,7 @@
     ctx.textAlign = 'left';
     ctx.fillText(`X ${String(Math.round(player.x)).padStart(4, '0')}`, 18, HEIGHT - 15);
     ctx.textAlign = 'right';
-    ctx.fillText('LOWER GLADE  ·  01', WIDTH - 18, HEIGHT - 15);
+    ctx.fillText(activeLevel.id === 1 ? 'LOWER GLADE  ·  01' : 'TWIN GROVE  ·  02', WIDTH - 18, HEIGHT - 15);
   }
 
   function frame(timestamp) {
@@ -726,6 +957,10 @@
 
   document.getElementById('start-button').addEventListener('click', startGame);
   document.getElementById('replay-button').addEventListener('click', restartGame);
+  ui.nextLevelButton.addEventListener('click', () => selectLevel(2));
+  document.querySelectorAll('[data-level-select]').forEach(button => {
+    button.addEventListener('click', () => selectLevel(Number(button.dataset.levelSelect)));
+  });
   document.querySelectorAll('.pigment-tab').forEach(button => {
     button.addEventListener('click', () => togglePigment(button.dataset.pigment));
   });
@@ -744,6 +979,7 @@
     else if (key === '1') togglePigment('jade');
     else if (key === '2') togglePigment('rose');
     else if (key === 'f') interactRelay();
+    else if (key === 'g') interactRelay(1);
   });
 
   document.addEventListener('keyup', event => {
@@ -775,7 +1011,8 @@
         button.setPointerCapture(event.pointerId);
       } else if (action === 'jump') jump();
       else if (action === 'shift') togglePigment(pigments[(pigments.indexOf(activePigment) + 1) % pigments.length]);
-      else if (action === 'relay') interactRelay();
+      else if (action === 'relay') interactRelay(0);
+      else if (action === 'relay-second') interactRelay(1);
     });
     button.addEventListener('pointerup', release);
     button.addEventListener('pointercancel', release);
@@ -783,6 +1020,7 @@
   });
 
   window.addEventListener('resize', resizeCanvas);
+  updateLevelPresentation();
   setPigment('jade');
   resizeCanvas();
   requestAnimationFrame(frame);
