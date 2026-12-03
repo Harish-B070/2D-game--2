@@ -26,11 +26,12 @@
         <nav class="level-select" aria-label="Select a field note">
           <button type="button" class="level-tab is-active" data-level-select="1" aria-current="page">01 <span>Chromatic Awakening</span></button>
           <button type="button" class="level-tab" id="level-two-tab" data-level-select="2" disabled aria-disabled="true">02 <span>Split Rhythm</span><i id="level-two-lock" aria-hidden="true">LOCKED</i></button>
+          <button type="button" class="level-tab" id="level-three-tab" data-level-select="3" disabled aria-disabled="true">03 <span>Vine Beat</span><i id="level-three-lock" aria-hidden="true">LOCKED</i></button>
         </nav>
       </div>
-      <div class="level-stamp" id="level-stamp" aria-label="Level one of two">
+      <div class="level-stamp" id="level-stamp" aria-label="Level one of three">
         <span class="stamp-top">CHAPTER</span>
-        <span class="stamp-number" id="stamp-number">01<span>/02</span></span>
+        <span class="stamp-number" id="stamp-number">01<span>/03</span></span>
         <span class="stamp-bottom" id="stamp-bottom">FIRST LIGHT</span>
       </div>
     </section>
@@ -52,7 +53,7 @@
               <span class="overlay-kicker" id="start-kicker">A FIELD GUIDE TO COLOR</span>
               <h2 id="start-title">Every shade<br>holds a <em>path.</em></h2>
               <p id="start-description">Shift the world to match its living platforms. Reach the vine relay, catch its slow pulse, and open the way through.</p>
-              <div class="overlay-controls"><span><kbd>A</kbd><kbd>D</kbd> MOVE</span><span><kbd>SPACE</kbd> JUMP</span><span><kbd>Q</kbd> SHIFT</span></div>
+              <div class="overlay-controls"><span><kbd>A</kbd><kbd>D</kbd> MOVE</span><span><kbd>SPACE</kbd> JUMP</span><span><kbd>Q</kbd> SHIFT</span><span id="start-relay-controls"><kbd>F</kbd> TUNE</span></div>
               <button class="primary-button" id="start-button" type="button"><span id="start-button-label">Enter the canopy</span> <span aria-hidden="true">↗</span></button>
             </div>
           </div>
@@ -63,7 +64,7 @@
               <h2 id="completion-title">The canopy<br><em>remembers.</em></h2>
               <p id="completion-description">You tuned the relay and found the way through. The jungle is only just beginning to bloom.</p>
               <div class="completion-score">POLLEN GATHERED <strong id="final-score">000</strong></div>
-              <button class="primary-button next-level-button" id="next-level-button" type="button">Enter Split Rhythm <span aria-hidden="true">↗</span></button>
+              <button class="primary-button next-level-button" id="next-level-button" type="button"><span id="next-level-button-label">Enter Split Rhythm</span> <span aria-hidden="true">↗</span></button>
               <button class="primary-button" id="replay-button" type="button"><span id="replay-button-label">Play again</span> <span aria-hidden="true">↻</span></button>
             </div>
           </div>
@@ -101,19 +102,31 @@
           <ol class="objective-list">
             <li class="objective-item" id="objective-relay"><span class="objective-check">01</span><span><strong>Wake the vine relay</strong><small>Find its rhythm. Press F when it glows.</small></span></li>
             <li class="objective-item" id="objective-second-relay" hidden><span class="objective-check">02</span><span><strong>Wake the rose relay</strong><small>Its own rhythm answers to G.</small></span></li>
+            <li class="objective-item" id="objective-third-relay" hidden><span class="objective-check">03</span><span><strong>Wake the amber relay</strong><small>Catch its faster beat with H.</small></span></li>
             <li class="objective-item" id="objective-exit"><span class="objective-check">02</span><span><strong>Find the sunlit arch</strong><small>It opens when the relay is awake.</small></span></li>
           </ol>
           <div class="relay-status" id="relay-status"><span class="relay-status-dot"></span><span>RELAY DORMANT</span><span class="relay-beat" id="relay-beat">—</span></div>
           <div class="rhythm-lanes" id="rhythm-lanes" hidden aria-label="Independent relay rhythm lanes">
+            <div class="master-beat" id="master-beat" hidden>
+              <span><i class="master-beat-dot"></i> MASTER PULSE</span>
+              <strong id="master-bpm">133 BPM</strong>
+              <span id="master-beat-count">BEAT 01</span>
+              <span class="master-beat-track" aria-hidden="true"><i></i></span>
+            </div>
             <div class="rhythm-lane" data-lane="0">
-              <div class="lane-heading"><span><i class="lane-orb lane-orb-jade"></i> JADE LANE</span><span class="lane-status">DORMANT</span></div>
+              <div class="lane-heading"><span class="lane-name"><i class="lane-orb lane-orb-jade"></i><span class="lane-label">JADE LANE</span></span><span class="lane-vine" aria-hidden="true"><i></i><i></i></span><span class="lane-status">DORMANT</span></div>
               <div class="lane-track" aria-hidden="true"><span class="lane-window"></span><span class="lane-marker"></span></div>
-              <div class="lane-timing"><span>F · FIRST RELAY</span><strong>—</strong></div>
+              <div class="lane-timing"><span class="lane-cycle">F · FIRST RELAY</span><strong>—</strong></div>
             </div>
             <div class="rhythm-lane" data-lane="1">
-              <div class="lane-heading"><span><i class="lane-orb lane-orb-rose"></i> ROSE LANE</span><span class="lane-status">DORMANT</span></div>
+              <div class="lane-heading"><span class="lane-name"><i class="lane-orb lane-orb-rose"></i><span class="lane-label">ROSE LANE</span></span><span class="lane-vine" aria-hidden="true"><i></i><i></i></span><span class="lane-status">DORMANT</span></div>
               <div class="lane-track" aria-hidden="true"><span class="lane-window"></span><span class="lane-marker"></span></div>
-              <div class="lane-timing"><span>G · SECOND RELAY</span><strong>—</strong></div>
+              <div class="lane-timing"><span class="lane-cycle">G · SECOND RELAY</span><strong>—</strong></div>
+            </div>
+            <div class="rhythm-lane" data-lane="2" hidden>
+              <div class="lane-heading"><span class="lane-name"><i class="lane-orb lane-orb-amber"></i><span class="lane-label">AMBER LANE</span></span><span class="lane-vine" aria-hidden="true"><i></i><i></i></span><span class="lane-status">DORMANT</span></div>
+              <div class="lane-track" aria-hidden="true"><span class="lane-window"></span><span class="lane-marker"></span></div>
+              <div class="lane-timing"><span class="lane-cycle">H · THIRD RELAY</span><strong>—</strong></div>
             </div>
           </div>
         </section>
@@ -126,6 +139,7 @@
             <span class="control-name"><kbd>Q</kbd> <span>Shift pigment</span></span>
             <span class="control-name"><kbd id="relay-key-one">F</kbd> <span id="relay-control-one">Tune the relay</span></span>
             <span class="control-name second-relay-control" id="relay-control-two" hidden><kbd>G</kbd> <span>Tune rose relay</span></span>
+            <span class="control-name third-relay-control" id="relay-control-three" hidden><kbd>H</kbd> <span>Tune amber relay</span></span>
           </div>
         </section>
 
@@ -140,6 +154,7 @@
       <button type="button" data-touch="shift" aria-label="Shift pigment">SHIFT <span>◉</span></button>
       <button type="button" data-touch="relay" aria-label="Tune the relay">TUNE <span>✳</span></button>
       <button type="button" data-touch="relay-second" aria-label="Tune the second relay" hidden>SYNC <span>✳</span></button>
+      <button type="button" data-touch="relay-third" aria-label="Tune the third relay" hidden>BEAT <span>✳</span></button>
     </nav>
 
     <footer class="page-footer">
